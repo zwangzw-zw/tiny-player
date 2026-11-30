@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Fork-only development loop: build a Linux artifact in CI, install it, launch it.
 # Usage: scripts/dev-fast-loop.sh [branch] [--with-tests]
+# Defaults to the current branch.
 # Environment: REPO=owner/repo (default: zwangzw-zw/tiny-player)
 set -euo pipefail
 
 repo=${REPO:-zwangzw-zw/tiny-player}
-branch=feat/subtitle-style-dev
+branch=$(git branch --show-current)
 with_tests=0
 for arg in "$@"; do
     case $arg in
